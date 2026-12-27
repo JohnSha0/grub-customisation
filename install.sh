@@ -26,6 +26,7 @@ THEMES=(
     avengers-endgame
     wanda-vision
     marvel-moonknight
+    coco-marigold
     hackerden-term-v4
     hackerden-term-v3
 )

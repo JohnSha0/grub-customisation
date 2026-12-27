@@ -1,8 +1,8 @@
-# GRUB Customisation (22-Theme Rotating Pack)
+# GRUB Customisation (23-Theme Rotating Pack)
 
-A custom **22-theme rotating GRUB 2.14 theme pack** built for **1366×768** (Dell Inspiron 3542, Ubuntu/Xubuntu dual-boot with Windows). Themes rotate automatically on every boot via a symlink at `/boot/grub/themes/active` and a lightweight `systemd` oneshot unit (`grub-theme-rotate.service`).
+A custom **23-theme rotating GRUB 2.14 theme pack** built for **1366×768** (Dell Inspiron 3542, Ubuntu/Xubuntu dual-boot with Windows). Themes rotate automatically on every boot via a symlink at `/boot/grub/themes/active` and a lightweight `systemd` oneshot unit (`grub-theme-rotate.service`).
 
-## Themes (22)
+## Themes (23)
 
 - **Percy Jackson:** `pjo-trident` (water-only wipe, metal tips protected), `pjo-zeus` (plasma-only wipe)
 - **Harry Potter:** `hp-patronus`
@@ -12,6 +12,7 @@ A custom **22-theme rotating GRUB 2.14 theme pack** built for **1366×768** (Del
 - **Pokémon:** `poke-gengar` (static creepy Lavender Tower ASCII, zero animation), `poke-pika-bolt`
 - **Marvel / Avengers:** `avengers-ironman`, `avengers-snap`, `avengers-iron-spider`, `spidey-moon`, `avengers-doom`, `avengers-group`, `avengers-endgame`, `wanda-vision`, `marvel-moonknight`
 - **Lilo & Stitch:** `stitch-stars`
+- **Pixar / Coco:** `coco-marigold`
 - **HackerDen Originals:** `hackerden-term-v3`, `hackerden-term-v4`
 
 ## Install
@@ -38,9 +39,9 @@ sudo grub-theme-rotate                 # Advance manually to the next theme
 
 ## Repo Layout
 
-- `themes/` — all 22 ready-to-install GRUB theme folders
+- `themes/` — all 23 ready-to-install GRUB theme folders
 - `grub-theme-rotate` — CLI helper to list, advance, or pin the next-boot theme
 - `grub-theme-rotate.service` — `systemd` oneshot unit that rotates on each boot
 - `install.sh` — self-contained installer
-- `previews/gifs/` — preview GIFs for all 22 themes
+- `previews/gifs/` — preview GIFs for all 23 themes
 - `wallpaper_9x16.png` — standalone Wanda & Vision phone wallpaper
