@@ -1,0 +1,12 @@
+[Unit]
+Description=Rotate active GRUB2 theme for the next cold boot
+DefaultDependencies=no
+After=local-fs.target
+ConditionPathExists=/etc/grub-theme-rotate.list
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/grub-theme-rotate
+
+[Install]
+WantedBy=multi-user.target

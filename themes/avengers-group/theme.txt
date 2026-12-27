@@ -1,0 +1,112 @@
+# NOTE: GRUB 2.14 root canvas draws children in REVERSE order (first = TOP/FRONT, last = BOTTOM/BACK).
+
+# Avengers Assemble — Golden A Poster (GRUB 2.14)
+
+desktop-image: "background.png"
+
+title-text: ""
+
+terminal-font: "DejaVu Sans Mono Regular 14"
+
+terminal-left: "3%"
+
+terminal-top: "25%"
+
+terminal-width: "56%"
+
+terminal-height: "46%"
+
+terminal-box: "menu_bkg_*.png"
+
+terminal-border: "0"
+
++ label {
+    id = "__timeout__"
+    left = 40
+    top = 582
+    text = "> assemble :: %ds remaining_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#fff6d8"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 40
+    top = 560
+    width = 556
+    height = 10
+    text = ""
+    show_text = false
+    bar_style = "slim_bar_*.png"
+    highlight_style = "slim_fill_*.png"
+}
+
++ boot_menu {
+    menu_pixmap_style = "boot_menu_*.png"
+    left = 40
+    top = 190
+    width = 556
+    height = 354
+    item_font = "DejaVu Sans Mono Regular 14"
+    item_color = "#b8c2cc"
+    selected_item_font = "DejaVu Sans Mono Bold 14"
+    selected_item_color = "#ffffff"
+    icon_width = 24
+    icon_height = 24
+    item_icon_space = 12
+    item_height = 32
+    item_padding = 10
+    item_spacing = 6
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = true
+    scrollbar_width = 6
+    scrollbar_thumb = "slider_*.png"
+}
+
++ label {
+    left = 40
+    top = 161
+    text = "fury@shield:~$ avengers --assemble"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#ffcc3e"
+}
+
++ label {
+    left = 38
+    top = 160
+    text = "fury@shield:~$ avengers --assemble"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#ff7624"
+}
+
++ label {
+    left = 42
+    top = 162
+    text = "fury@shield:~$ avengers --assemble"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#fff5cd"
+}
+
++ label {
+    left = 40
+    top = 138
+    text = "section .initiative // inspiron-3542 [1366x768]"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#dcd4c0"
+}
+
++ label {
+    left = 40
+    top = 46
+    text = "CR0=0x80000011  ARCH=x64  SEC_BOOT=0x00"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#c8c2b0"
+}
+
++ label {
+    left = 40
+    top = 26
+    text = "0xAVGR: ASSEMBLE // EARTHS_MIGHTIEST"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#ffcc3e"
+}

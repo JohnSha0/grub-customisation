@@ -1,0 +1,121 @@
+# NOTE: GRUB 2.14 root canvas draws children in REVERSE order (first = TOP/FRONT, last = BOTTOM/BACK).
+
+# Doctor Doom — Original Doom + AI Emerald Storm Smoke Bg (GRUB 2.14)
+
+desktop-image: "background.png"
+
+title-text: ""
+
+terminal-font: "DejaVu Sans Mono Regular 14"
+
+terminal-left: "3%"
+
+terminal-top: "25%"
+
+terminal-width: "56%"
+
+terminal-height: "46%"
+
+terminal-box: "menu_bkg_*.png"
+
+terminal-border: "0"
+
++ label {
+    id = "__timeout__"
+    left = 40
+    top = 568
+    text = "> doom_halo :: %ds remaining_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#eef4fa"
+}
+
++ boot_menu {
+    menu_pixmap_style = "boot_menu_*.png"
+    left = 40
+    top = 190
+    width = 556
+    height = 354
+    item_font = "DejaVu Sans Mono Regular 14"
+    item_color = "#b8c2cc"
+    selected_item_font = "DejaVu Sans Mono Bold 14"
+    selected_item_color = "#ffffff"
+    icon_width = 24
+    icon_height = 24
+    item_icon_space = 12
+    item_height = 32
+    item_padding = 10
+    item_spacing = 6
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = true
+    scrollbar_width = 6
+    scrollbar_thumb = "slider_*.png"
+}
+
++ label {
+    left = 40
+    top = 161
+    text = "doom@latveria:~$ kneel --boot"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#44e076"
+}
+
++ label {
+    left = 38
+    top = 160
+    text = "doom@latveria:~$ kneel --boot"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#b9ffc8"
+}
+
++ label {
+    left = 42
+    top = 162
+    text = "doom@latveria:~$ kneel --boot"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#608776"
+}
+
++ label {
+    left = 40
+    top = 138
+    text = "section .doomsday // inspiron-3542 [1366x768]"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#ccd6e0"
+}
+
++ label {
+    left = 40
+    top = 46
+    text = "CR0=0x80000011  ARCH=x64  SEC_BOOT=0x00"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#b8c0c8"
+}
+
++ label {
+    left = 40
+    top = 26
+    text = "0xD00M: LATVERIA // ALL_HOPE_LIES_IN_DOOM"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#44e076"
+}
+
++ image {
+    left = 0
+    top = 0
+    width = 1366
+    height = 768
+    file = "doom_head_front.png"
+}
+
++ circular_progress {
+    id = "__timeout__"
+    left = 942
+    top = 147
+    width = 274
+    height = 274
+    center_bitmap = "circle_center.png"
+    tick_bitmap = "circle_tick.png"
+    num_ticks = 40
+    start_angle = 270
+    ticks_disappear = false
+}

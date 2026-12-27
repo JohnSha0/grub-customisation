@@ -1,0 +1,148 @@
+# NOTE: GRUB 2.14 root canvas draws children in REVERSE order (first = TOP/FRONT, last = BOTTOM/BACK).
+
+# Pokemon Gengar — Creepy Lavender Tower ASCII (Static, No Animations) (GRUB 2.14)
+
+desktop-image: "background.png"
+
+title-text: ""
+
+terminal-font: "DejaVu Sans Mono Regular 14"
+
+terminal-left: "3%"
+
+terminal-top: "25%"
+
+terminal-width: "56%"
+
+terminal-height: "46%"
+
+terminal-box: "menu_bkg_*.png"
+
+terminal-border: "0"
+
++ label {
+    left = 980
+    top = 711
+    text = "> jmp _await_input_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#edf3f8"
+}
+
++ label {
+    left = 978
+    top = 710
+    text = "> jmp _await_input_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#ff3e76"
+}
+
++ label {
+    left = 982
+    top = 712
+    text = "> jmp _await_input_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#6cdcff"
+}
+
++ label {
+    left = 980
+    top = 688
+    text = "0x0010: 55 AA  // tty0"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#b84eff"
+}
+
++ label {
+    left = 980
+    top = 666
+    text = "RSP=0x7FFF0000  EFI64"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#9aa8b4"
+}
+
++ label {
+    left = 980
+    top = 646
+    text = "EAX=0x00000000  [OK]"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#9aa8b4"
+}
+
++ label {
+    id = "__timeout__"
+    left = 40
+    top = 568
+    text = "> lavender_tower :: %ds_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#e8dcf8"
+}
+
++ boot_menu {
+    menu_pixmap_style = "boot_menu_*.png"
+    left = 40
+    top = 190
+    width = 556
+    height = 354
+    item_font = "DejaVu Sans Mono Regular 14"
+    item_color = "#b2bec8"
+    selected_item_font = "DejaVu Sans Mono Bold 14"
+    selected_item_color = "#ffffff"
+    icon_width = 24
+    icon_height = 24
+    item_icon_space = 12
+    item_height = 32
+    item_padding = 10
+    item_spacing = 6
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = true
+    scrollbar_width = 6
+    scrollbar_thumb = "slider_*.png"
+}
+
++ label {
+    left = 40
+    top = 161
+    text = "gengar@0x0094:~$ shadow_ball --init"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#b84eff"
+}
+
++ label {
+    left = 38
+    top = 160
+    text = "gengar@0x0094:~$ shadow_ball --init"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#ff3e76"
+}
+
++ label {
+    left = 42
+    top = 162
+    text = "gengar@0x0094:~$ shadow_ball --init"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#6cdcff"
+}
+
++ label {
+    left = 40
+    top = 138
+    text = "section .pokedex // inspiron-3542 [1366x768]"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#c8d4dc"
+}
+
++ label {
+    left = 40
+    top = 46
+    text = "CR0=0x80000011  ARCH=x64  SEC_BOOT=0x00"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#b0bec8"
+}
+
++ label {
+    left = 40
+    top = 26
+    text = "0x0094: GHOST_POISON // LAVENDER_TOWER"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#b84eff"
+}

@@ -1,0 +1,231 @@
+# HackerDen // Terminal v3 (Strict GRUB 2.14 Syntax - 1366x768)
+
+# Integer pixel coordinates + multi-line blocks only (no floats!)
+
+
+
+desktop-image: "background.png"
+
+title-text: ""
+
+terminal-font: "DejaVu Sans Mono Regular 14"
+
+terminal-left: "3%"
+
+terminal-top: "25%"
+
+terminal-width: "56%"
+
+terminal-height: "46%"
+
+terminal-box: "menu_bkg_*.png"
+
+terminal-border: "0"
+
+
+
+# Huge unboxed VLC-style halftone ASCII laughing skull on the right
+
++ image {
+
+    left = 690
+
+    top = 56
+
+    width = 620
+
+    height = 620
+
+    file = "ascii_skull.png"
+
+}
+
+
+
+# Top-left boot-sector header (over dark rafters)
+
++ label {
+    left = 40
+    top = 26
+    text = "0x7C00: FA 31 C0 8E D8  // RING=0"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#8cff33"
+}
+
++ label {
+    left = 40
+    top = 46
+    text = "CR0=0x80000011  ARCH=x64  SEC_BOOT=0x00"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#a8b8a8"
+}
+
+
+
+# Prompt header with crisp static RGB-split glitch ghost
+
++ label {
+    left = 40
+    top = 138
+    text = "section .boot // inspiron-3542 [1366x768]"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#b8c7b8"
+}
+
++ label {
+    left = 42
+    top = 162
+    text = "root@0x7C00:~$ jmp _select_os"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#ff2a6d"
+}
+
++ label {
+    left = 38
+    top = 160
+    text = "root@0x7C00:~$ jmp _select_os"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#00f0ff"
+}
+
++ label {
+    left = 40
+    top = 161
+    text = "root@0x7C00:~$ jmp _select_os"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#8cff33"
+}
+
+
+
+# Asymmetric left-anchored raw terminal boot menu (integer pixels)
+
++ boot_menu {
+
+    menu_pixmap_style = "boot_menu_*.png"
+
+    left = 40
+
+    top = 190
+
+    width = 556
+
+    height = 354
+
+    item_font = "DejaVu Sans Mono Regular 14"
+
+    item_color = "#a2b2a2"
+
+    selected_item_font = "DejaVu Sans Mono Bold 14"
+
+    selected_item_color = "#ffffff"
+
+    icon_width = 24
+
+    icon_height = 24
+
+    item_icon_space = 12
+
+    item_height = 32
+
+    item_padding = 10
+
+    item_spacing = 6
+
+    selected_item_pixmap_style = "select_*.png"
+
+    scrollbar = true
+
+    scrollbar_width = 6
+
+    scrollbar_thumb = "slider_*.png"
+
+}
+
+
+
+# Segmented phosphor block timeout bar + live countdown
+
++ progress_bar {
+
+    id = "__timeout__"
+
+    left = 40
+
+    top = 566
+
+    width = 556
+
+    height = 18
+
+    text = ""
+
+    bar_style = "progress_bar_*.png"
+
+    highlight_style = "progress_highlight_*.png"
+
+}
+
+
+
++ label {
+    id = "__timeout__"
+    left = 40
+    top = 596
+    text = "> auto_boot in %ds_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#e4ffd1"
+}
+
+
+
+# Bottom-right low-level register telemetry
+
++ label {
+    left = 980
+    top = 646
+    text = "EAX=0x00000000  [OK]"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#9aa89a"
+}
+
++ label {
+    left = 980
+    top = 666
+    text = "RSP=0x7FFF0000  EFI64"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#9aa89a"
+}
+
++ label {
+    left = 980
+    top = 688
+    text = "0x0010: 55 AA  // tty0"
+    font = "DejaVu Sans Mono Regular 12"
+    color = "#8cff33"
+}
+
++ label {
+    left = 982
+    top = 712
+    text = "> jmp _await_input_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#ff2a6d"
+}
+
++ label {
+    left = 978
+    top = 710
+    text = "> jmp _await_input_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#00f0ff"
+}
+
++ label {
+    left = 980
+    top = 711
+    text = "> jmp _await_input_"
+    font = "DejaVu Sans Mono Bold 14"
+    color = "#e4ede4"
+}
+
