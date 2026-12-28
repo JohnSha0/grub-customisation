@@ -1,6 +1,6 @@
 # GRUB Customisation (23-Theme Rotating Pack)
 
-A custom **23-theme rotating GRUB 2.14 theme pack** built for **1366×768** (Dell Inspiron 3542, Ubuntu/Xubuntu dual-boot with Windows). Themes rotate automatically on every boot via a symlink at `/boot/grub/themes/active` and a lightweight `systemd` oneshot unit (`grub-theme-rotate.service`).
+A custom **23-theme rotating GRUB 2.14 theme pack** built for **1366×768** (Dell Inspiron 3542, Ubuntu/Xubuntu dual-boot with Windows). Themes rotate automatically on every Ubuntu boot via a **real directory** at `/boot/grub/themes/active` (atomically swapped by `grub-theme-rotate.service`, *not* a symlink — because `grub-mkrelpath` dereferences symlinks when `update-grub` runs and would otherwise hardcode one theme into `grub.cfg`).
 
 ## Themes (23)
 

@@ -2,10 +2,13 @@
 set -euo pipefail
 
 THEMES_DIR="/boot/grub/themes"
-ACTIVE_LINK="${THEMES_DIR}/active"
+ACTIVE_DIR="${THEMES_DIR}/active"
+STAGING_DIR="${THEMES_DIR}/.active.new"
+OLD_DIR="${THEMES_DIR}/.active.old"
 LIST_FILE="/etc/grub-theme-rotate.list"
 STATE_DIR="/var/lib/grub-theme-rotate"
 STATE_FILE="${STATE_DIR}/index"
+CURRENT_FILE="${STATE_DIR}/current"
 
 if [[ ! -f "$LIST_FILE" ]]; then
     echo "Missing $LIST_FILE" >&2
@@ -28,9 +31,42 @@ if [[ ${#VALID[@]} -eq 0 ]]; then
     exit 1
 fi
 
+activate_theme() {
+    local target="$1"
+    local src="${THEMES_DIR}/${target}"
+    if [[ ! -f "${src}/theme.txt" ]]; then
+        echo "Theme not found: ${src}/theme.txt" >&2
+        exit 1
+    fi
+
+    # Keep /boot/grub/themes/active as a REAL directory (NOT a symlink!)
+    # because grub-mkrelpath dereferences symlinks when update-grub runs,
+    # hardcoding a single theme path into /boot/grub/grub.cfg.
+    rm -rf "$STAGING_DIR" "$OLD_DIR"
+    cp -a "$src" "$STAGING_DIR"
+
+    if [[ -L "$ACTIVE_DIR" ]]; then
+        rm -f "$ACTIVE_DIR"
+    elif [[ -d "$ACTIVE_DIR" ]]; then
+        mv "$ACTIVE_DIR" "$OLD_DIR"
+    fi
+    mv "$STAGING_DIR" "$ACTIVE_DIR"
+    rm -rf "$OLD_DIR"
+
+    mkdir -p "$STATE_DIR"
+    echo "$target" > "$CURRENT_FILE"
+}
+
 if [[ "${1:-}" == "--list" ]]; then
     cur=""
-    [[ -L "$ACTIVE_LINK" ]] && cur="$(basename "$(readlink -f "$ACTIVE_LINK")")"
+    if [[ -f "$CURRENT_FILE" ]]; then
+        cur="$(tr -d '[:space:]' < "$CURRENT_FILE")"
+    elif [[ -L "$ACTIVE_DIR" ]]; then
+        cur="$(basename "$(readlink -f "$ACTIVE_DIR")")"
+    elif [[ -f "$STATE_FILE" ]]; then
+        raw="$(tr -d '[:space:]' < "$STATE_FILE" 2>/dev/null || echo 0)"
+        [[ "$raw" =~ ^[0-9]+$ ]] && cur="${VALID[$(( raw % ${#VALID[@]} ))]}"
+    fi
     for t in "${VALID[@]}"; do
         if [[ "$t" == "$cur" ]]; then
             echo "* $t (queued for next boot)"
@@ -45,11 +81,7 @@ mkdir -p "$STATE_DIR"
 
 if [[ -n "${1:-}" ]]; then
     TARGET="$1"
-    if [[ ! -f "${THEMES_DIR}/${TARGET}/theme.txt" ]]; then
-        echo "Theme not found: ${THEMES_DIR}/${TARGET}/theme.txt" >&2
-        exit 1
-    fi
-    ln -sfn "${THEMES_DIR}/${TARGET}" "$ACTIVE_LINK"
+    activate_theme "$TARGET"
     for i in "${!VALID[@]}"; do
         [[ "${VALID[$i]}" == "$TARGET" ]] && echo "$i" > "$STATE_FILE"
     done
@@ -65,6 +97,6 @@ fi
 
 next_idx=$(( (idx + 1) % ${#VALID[@]} ))
 TARGET="${VALID[$next_idx]}"
-ln -sfn "${THEMES_DIR}/${TARGET}" "$ACTIVE_LINK"
+activate_theme "$TARGET"
 echo "$next_idx" > "$STATE_FILE"
 echo "Rotated GRUB theme for next boot -> $TARGET"

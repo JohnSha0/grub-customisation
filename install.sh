@@ -58,7 +58,8 @@ install -m 755 "${SCRIPT_DIR}/grub-theme-rotate" /usr/local/bin/grub-theme-rotat
 install -m 644 "${SCRIPT_DIR}/grub-theme-rotate.service" /etc/systemd/system/grub-theme-rotate.service
 mkdir -p /var/lib/grub-theme-rotate
 [[ -f /var/lib/grub-theme-rotate/index ]] || echo "0" > /var/lib/grub-theme-rotate/index
-ln -sfn "${DST}/pjo-trident" "${DST}/active"
+# Populate /boot/grub/themes/active as a REAL directory (not a symlink) so update-grub doesn't dereference it
+/usr/local/bin/grub-theme-rotate pjo-trident
 
 echo "3) Pointing GRUB_THEME at /boot/grub/themes/active/theme.txt..."
 cp /etc/default/grub /etc/default/grub.bak
