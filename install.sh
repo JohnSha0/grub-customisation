@@ -23,6 +23,7 @@ THEMES=(
     stitch-stars
     avengers-doom
     avengers-group
+    avengers-gold-3d
     avengers-endgame
     wanda-vision
     marvel-moonknight
